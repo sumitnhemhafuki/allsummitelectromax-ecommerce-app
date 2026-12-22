@@ -5,6 +5,7 @@ class AuthController {
     register = async (req,res,next) => {
         try {
             const payload = req.body;
+            registerSchema.parse(payload)   //Checking payload using registerschema and zod 
             const result = await authService.register(payload);
             res.json({
                 data: result
@@ -19,4 +20,4 @@ class AuthController {
 
 const authController = new AuthController();
 
-module.exports = authController;
+module.exports = authController
