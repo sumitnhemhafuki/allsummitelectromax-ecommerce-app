@@ -3,7 +3,11 @@ config();
 
 const environment = {
     port:process.env.PORT,
-    dbUrl: process.env.DB_URL
+    dbUrl: process.env.DB_URL,
+    mailtrapToken: process.env.MAILTRAP_TOKEN,
+    mailtrapSandboxId: process.env.MAILTRAP_SANDBOX_ID,
+    mailFromEmail: process.env.MAIL_FROM_EMAIL,
+    mailFromName: process.env.MAIL_FROM_NAME
 }
 
 module.exports = environment
