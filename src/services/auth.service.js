@@ -1,5 +1,7 @@
 const User = require('../models/user.model')
-const registerSchema = require('../schema/auth.schema');
+const {generateOtp, getOtpExpiry} = require('../utils/otp')
+// const registerSchema = require('../schema/auth.schema');
+const bcrypt = require('bcrypt')
 const ServerError = require('../utils/servererror');
 
 class AuthService {
@@ -14,10 +16,21 @@ class AuthService {
             throw new ServerError('User already exist',409) 
         }
 
-        //
-        console.log(User.email)
-        const newUser = await User.create(payload);
-        return("User created Successfully",newUser);
+        //Hashing password and creating new payload
+        const passwordHash = bcrypt.hashSync(payload.password,10);
+        const newPayload = {
+            ...payload,         //spread operator extracts all properties of payload object
+            password: passwordHash
+        }
+        
+        const otp = generateOtp();
+        
+        // console.log(otp)
+
+        
+        
+        // const newUser = await User.create(newPayload);          //creating database with hashed password
+        // return("User created Successfully and hashed password")
     }
 }
 
