@@ -1,4 +1,5 @@
 const mongoose = require('mongoose')
+const User = require('./user.model')
 
 const OTP_TYPES = {
         EMAIL_VERIFICATION: "EMAIL_VERIFICATION",
@@ -11,7 +12,7 @@ const otpSchema = new mongoose.Schema({
     },
     user: {
         type: mongoose.Schema.Types.ObjectId,
-        ref:'user'
+        ref:'User'
     },
     type: {
         type: String,
@@ -28,3 +29,7 @@ const otpSchema = new mongoose.Schema({
 },{
     timestamps: true
 })
+
+
+module.exports = mongoose.model("Otp",otpSchema)
+module.exports.OTP_TYPES = OTP_TYPES
