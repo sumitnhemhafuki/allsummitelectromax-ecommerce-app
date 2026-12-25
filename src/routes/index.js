@@ -1,4 +1,4 @@
-const {Router} = require('express');
+const { Router } = require('express');
 const router = Router();
 const authRoutes = require('./authroute')
 // const userRoutes = require('./userroute')

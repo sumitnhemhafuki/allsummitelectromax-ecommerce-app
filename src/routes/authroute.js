@@ -4,5 +4,6 @@ const authRoutes = Router();
 
 
 authRoutes.post('/register',authController.register);
+authRoutes.post('/verify',authController.verifyUser)
 
 module.exports = authRoutes
