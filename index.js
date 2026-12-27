@@ -8,9 +8,8 @@ const json = require('body-parser/json');
 const errorHandler = require('./src/utils/error');
 const connectDb = require('./src/config/db')
 
-
+// console.log(environment)
 const app = express();
-
 
 connectDb();
 

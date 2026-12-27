@@ -18,7 +18,18 @@ const sendOtp = async (toEmail, otp) => {
   })
 }
 
-module.exports = sendOtp
+const sendForgotPasswordOtp = async(toEmail, otp) => {
+  const html = renderTemplate("forgotPassword",{ otp })
+  await client.send({
+    from: sender,
+    to: [{email: toEmail}],
+    subject: "Reset Your Password",
+    html,
+    category: "Password Reset"
+  })
+}
+
+module.exports = {sendOtp, sendForgotPasswordOtp}
 
 // sendOtp("ram",123546)
 
