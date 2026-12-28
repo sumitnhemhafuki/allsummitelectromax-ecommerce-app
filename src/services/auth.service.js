@@ -1,5 +1,6 @@
 const User = require('../models/user.model')
 const Otp = require('../models/otp.model')
+const RefreshToken = require('../models/refreshToken.model')
 const { OTP_TYPES } = require('../models/otp.model')
 const { generateOtp, getOtpExpiry } = require('../utils/otp')
 const bcrypt = require('bcrypt')
@@ -85,7 +86,7 @@ class AuthService {
             throw new ServerError("User does not exist",404)
         }
         //2. pasword match
-        const passwordMatch = await bcrypt.compareSync( password, user.password )
+        const passwordMatch = bcrypt.compareSync( password, user?.password )
         if(!passwordMatch){
             throw new ServerError("Email or Password do not match",401)
         }
@@ -95,6 +96,11 @@ class AuthService {
         console.log(tokenPayload)
         const accessToken = generateAccessToken(tokenPayload)
         const refreshToken = generateRefreshToken(tokenPayload)
+        await RefreshToken.create({
+            token: refreshToken,
+            user: user._id,
+            expiredAt: getRefreshTokenExpiry()
+        })
         
         return {accessToken, refreshToken}
     } 
@@ -171,7 +177,7 @@ class AuthService {
         await Otp.findByIdAndUpdate(otpRecord._id, {invokedAt: new Date() })
         
         //7.Invalidate all existing previous refreshToken
-        await refreshToken.deleteMany({user: user._id})
+        await RefreshToken.deleteMany({user: user._id})
 
         return {message: "Password reset successfully"}
     }
